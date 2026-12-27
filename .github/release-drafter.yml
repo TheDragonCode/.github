@@ -1,63 +1,72 @@
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
-change-template: '- $TITLE by @$AUTHOR in #$NUMBER'
-category-template: '## $TITLE'
+change-template: '- #$NUMBER $TITLE by $AUTHORS'
+category-template: '### $TITLE'
+change-author-template: '$AUTHOR_MENTION'
+change-authors-separator: ', '
+
+template: |
+  ## What's Changed
+
+  $CHANGES
 
 sort-by: 'title'
 sort-direction: 'ascending'
 
-prerelease: false
-
 categories:
-  - type: "pre-exclude"
+  - type: 'version-resolver'
+    semver-increment: major
     when:
-      labels:
-        - 'skip-changelog'
-        - 'github_actions'
-        - 'code-style'
-        - 'dependabot'
-        - 'statuses'
-        - 'build'
-  - title: 'Added'
-    when:
-      label: 'added'
-  - title: 'Changed'
-  - title: 'Removed'
-    when:
-      label: 'removed'
-  - title: 'Fixed'
-    when:
-      labels:
-        - 'fix'
-        - 'bug'
-  - title: 'Machine translations'
-    collapse-after: 20
-    when:
-      label: 'machine'
-  - title: 'Dependencies'
-    collapse-after: 10
-    when:
-      label: 'dependencies'
+      conventional:
+        breaking: true
   - title: 'Security'
+    semver-increment: patch
     when:
       labels:
         - 'security'
         - 'security fix'
         - 'security vulnerability'
-  - type: "version-resolver"
-    semver-increment: "major"
+  - title: 'Source'
+    semver-increment: minor
     when:
       labels:
-        - 'major'
+        - 'source'
+  - title: 'Added'
+    semver-increment: minor
+    when:
+      - conventional:
+          type: 'feat'
+      - labels:
+          - 'added'
+          - 'feature'
+          - 'enhancement'
+  - title: 'Changed'
+    semver-increment: patch
+  - title: 'Fixed'
+    semver-increment: patch
+    when:
+      - conventional:
+          type: 'fix'
+      - labels:
+          - 'fix'
+          - 'bug'
+          - 'bugfix'
+  - title: 'Removed'
+    semver-increment: major
+    when:
+      labels:
         - 'removed'
-  - type: "version-resolver"
-    semver-increment: "minor"
+  - title: 'Dependencies'
+    semver-increment: patch
+    collapse-after: 10
     when:
       labels:
-        - 'minor'
-        - 'added'
-        - 'feature'
-  - type: "version-resolver"
-    semver-increment: "patch"
-
-template: $CHANGES
+        - 'dependencies'
+        - 'dependabot'
+  - type: 'pre-exclude'
+    when:
+      labels:
+        - 'skip-changelog'
+        - 'github_actions'
+        - 'code-style'
+        - 'statuses'

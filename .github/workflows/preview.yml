@@ -31,12 +31,12 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-            -   uses: actions/checkout@v7
+            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
                 with:
                     fetch-depth: 0
 
             -   name: Update banner
-                uses: TheDragonCode/github-preview-updater@v2
+                uses: TheDragonCode/github-preview-updater@198d04e383d5f28c341d7b394595de6947592874 # 2.4.1
                 id: preview
                 with:
                     token: ${{ inputs.token || secrets.GITHUB_TOKEN }}
